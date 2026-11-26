@@ -1,0 +1,54 @@
+{
+  "name": "tfaraj",
+  "version": "1.0.0",
+  "description": "TFARAJ — تطبيق سطح المكتب لنظام Windows لمشاهدة الأفلام والمسلسلات والأنمي",
+  "main": "main.js",
+  "author": "Lefreid Khalil",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.tfaraj.desktop",
+    "productName": "TFARAJ",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "www/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TFARAJ"
+    },
+    "portable": {
+      "artifactName": "TFARAJ-Portable-${version}.exe"
+    }
+  }
+}
